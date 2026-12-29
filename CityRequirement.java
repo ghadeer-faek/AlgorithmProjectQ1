@@ -1,5 +1,4 @@
 
-
 public class CityRequirement {
     public City city;
     public int ambulance;
@@ -10,7 +9,7 @@ public class CityRequirement {
     public int importance;
 
     public CityRequirement(City city, int ambulance, int fuel, int medicine,
-                           int food, int beneficiaries, int importance) {
+            int food, int beneficiaries, int importance) {
         this.city = city;
         this.ambulance = ambulance;
         this.fuel = fuel;
@@ -43,6 +42,5 @@ public class CityRequirement {
     public int getBeneficiaries() {
         return beneficiaries;
     }
-   
-    
+
 }

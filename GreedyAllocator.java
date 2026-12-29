@@ -26,8 +26,7 @@ public class GreedyAllocator {
 
         sortedZones.sort(
                 Comparator.comparingInt((City z) -> z.importance).reversed()
-                        .thenComparing(z -> z.name)
-        );
+                        .thenComparing(z -> z.name));
 
         int totalBeneficiaries = 0;
         int totalImportance = 0;
@@ -63,8 +62,7 @@ public class GreedyAllocator {
         return new Result(
                 totalBeneficiaries,
                 totalImportance,
-                servedZones
-        );
+                servedZones);
     }
 
     public List<City> allocateFromMap(

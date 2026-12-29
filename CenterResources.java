@@ -5,7 +5,7 @@ public class CenterResources {
     public int medicine;
 
     public CenterResources(int food, int ambulance, int fuel, int medicine) {
-        this.food =food;
+        this.food = food;
         this.ambulance = ambulance;
         this.fuel = fuel;
         this.medicine = medicine;

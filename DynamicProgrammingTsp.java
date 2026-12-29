@@ -5,7 +5,8 @@ import java.util.Map;
 
 public class DynamicProgrammingTsp {
 
-    double findRoutesRecursive(Map<City, ArrayList<City>> centerMap,ArrayList<City> bestCenters,int k,ArrayList<RouteResult> allResults) {
+    double findRoutesRecursive(Map<City, ArrayList<City>> centerMap, ArrayList<City> bestCenters, int k,
+            ArrayList<RouteResult> allResults) {
         if (k == 0) {
             return 0;
         }
@@ -19,7 +20,7 @@ public class DynamicProgrammingTsp {
         return result.getDistance() + remainingDistance;
     }
 
-    public Map<City, ArrayList<City>> findRoutes(ArrayList<City> damagedCities,BruteForceCenter bruteForce) {
+    public Map<City, ArrayList<City>> findRoutes(ArrayList<City> damagedCities, BruteForceCenter bruteForce) {
 
         ArrayList<City> bestAssignment = bruteForce.getBestAssignment();
         ArrayList<City> cities = bruteForce.getCities();

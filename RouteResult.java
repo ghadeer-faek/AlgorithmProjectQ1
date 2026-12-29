@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+
 class RouteResult {
     ArrayList<City> route;
     double distance;
@@ -15,5 +16,5 @@ class RouteResult {
     public ArrayList<City> getRoute() {
         return route;
     }
-    
+
 }

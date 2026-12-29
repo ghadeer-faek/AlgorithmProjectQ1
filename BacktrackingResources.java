@@ -24,8 +24,7 @@ public class BacktrackingResources {
                     centerDamagedCities,
                     0,
                     resources.copy(),
-                    selectedCities
-            );
+                    selectedCities);
         }
     }
 
@@ -56,8 +55,7 @@ public class BacktrackingResources {
                     cities,
                     index + 1,
                     remaining,
-                    selectedCities
-            );
+                    selectedCities);
 
             selectedCities.remove(selectedCities.size() - 1);
         }
@@ -66,8 +64,7 @@ public class BacktrackingResources {
                 cities,
                 index + 1,
                 resources,
-                selectedCities
-        );
+                selectedCities);
     }
 
     public void printDistribution(ArrayList<City> selectedCities) {

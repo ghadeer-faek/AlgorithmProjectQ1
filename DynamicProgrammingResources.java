@@ -5,77 +5,76 @@ public class DynamicProgrammingResources {
 
     Map<String, Result> memo = new HashMap<>();
 
-  public Result allocateForCenter(
-        City center,
-        CenterResources resources,
-        List<City> assignedZones) {
+    public Result allocateForCenter(
+            City center,
+            CenterResources resources,
+            List<City> assignedZones) {
 
-    if (center == null || resources == null || assignedZones == null) {
-        System.out.println("No resources or assigned cities.");
-        return new Result(0, 0, new ArrayList<>());
+        if (center == null || resources == null || assignedZones == null) {
+            System.out.println("No resources or assigned cities.");
+            return new Result(0, 0, new ArrayList<>());
+        }
+
+        System.out.println("\nCenter: " + center.name);
+
+        memo.clear();
+
+        List<City> sortedZones = new ArrayList<>(assignedZones);
+
+        sortedZones.sort(
+                Comparator.comparingInt((City z) -> z.beneficiaries).reversed()
+                        .thenComparing(
+                                Comparator.comparingInt((City z) -> z.importance).reversed()));
+
+        Result result = solve(0, resources.copy(), sortedZones);
+
+        System.out.println("Total Beneficiaries: "
+                + result.totalBeneficiaries);
+
+        System.out.println("Total Importance: "
+                + result.totalImportance);
+
+        System.out.println("Served Cities:");
+
+        for (City zone : result.servedZones) {
+            System.out.println(zone.name);
+        }
+
+        return result;
     }
 
-    System.out.println("\nCenter: " + center.name);
+    public List<City> allocateFromMap(
+            Map<City, ArrayList<City>> centerMap,
+            Map<City, CenterResources> centerResourcesMap) {
 
-    memo.clear();
+        List<City> unservedZones = new ArrayList<>();
 
-    List<City> sortedZones = new ArrayList<>(assignedZones);
+        if (centerMap == null || centerMap.isEmpty()) {
+            return unservedZones;
+        }
 
-    sortedZones.sort(
-            Comparator.comparingInt((City z) -> z.beneficiaries).reversed()
-                    .thenComparing(
-                            Comparator.comparingInt((City z) -> z.importance).reversed()
-                    )
-    );
+        for (Map.Entry<City, ArrayList<City>> entry : centerMap.entrySet()) {
 
-    Result result = solve(0, resources.copy(), sortedZones);
-    
+            City center = entry.getKey();
+            ArrayList<City> zones = entry.getValue();
 
-    System.out.println("Total Beneficiaries: "
-            + result.totalBeneficiaries);
+            CenterResources resources = (centerResourcesMap != null)
+                    ? centerResourcesMap.get(center)
+                    : null;
 
-    System.out.println("Total Importance: "
-            + result.totalImportance);
+            Result result = allocateForCenter(center, resources, zones);
 
-    System.out.println("Served Cities:");
+            for (City zone : zones) {
 
-    for (City zone : result.servedZones) {
-        System.out.println(zone.name);
-    }
+                if (!result.servedZones.contains(zone)) {
+                    unservedZones.add(zone);
+                }
+            }
+        }
 
-    return result;
-}
-   public List<City> allocateFromMap(
-        Map<City, ArrayList<City>> centerMap,
-        Map<City, CenterResources> centerResourcesMap) {
-
-    List<City> unservedZones = new ArrayList<>();
-
-    if (centerMap == null || centerMap.isEmpty()) {
         return unservedZones;
     }
 
-    for (Map.Entry<City, ArrayList<City>> entry : centerMap.entrySet()) {
-
-        City center = entry.getKey();
-        ArrayList<City> zones = entry.getValue();
-
-        CenterResources resources = (centerResourcesMap != null)
-                ? centerResourcesMap.get(center)
-                : null;
-
-        Result result = allocateForCenter(center, resources, zones);
-
-        for (City zone : zones) {
-
-            if (!result.servedZones.contains(zone)) {
-                unservedZones.add(zone);
-            }
-        }
-    }
-
-    return unservedZones;
-}
     public Result solve(
             int index,
             CenterResources remaining,
@@ -103,8 +102,7 @@ public class DynamicProgrammingResources {
         Result skipResult = solve(
                 index + 1,
                 remaining.copy(),
-                sortedZones
-        );
+                sortedZones);
 
         // Serve Branch
         Result serveResult = null;
@@ -117,8 +115,7 @@ public class DynamicProgrammingResources {
             Result subResult = solve(
                     index + 1,
                     afterServing,
-                    sortedZones
-            );
+                    sortedZones);
 
             List<City> served = new ArrayList<>(subResult.servedZones);
             served.add(0, zone);
@@ -126,8 +123,7 @@ public class DynamicProgrammingResources {
             serveResult = new Result(
                     subResult.totalBeneficiaries + zone.beneficiaries,
                     subResult.totalImportance + zone.importance,
-                    served
-            );
+                    served);
         }
 
         // Choose Best Result
@@ -137,18 +133,15 @@ public class DynamicProgrammingResources {
 
             bestResult = skipResult;
 
-        } else if (serveResult.totalBeneficiaries
-                > skipResult.totalBeneficiaries) {
+        } else if (serveResult.totalBeneficiaries > skipResult.totalBeneficiaries) {
 
             bestResult = serveResult;
 
-        } else if (serveResult.totalBeneficiaries
-                < skipResult.totalBeneficiaries) {
+        } else if (serveResult.totalBeneficiaries < skipResult.totalBeneficiaries) {
 
             bestResult = skipResult;
 
-        } else if (serveResult.totalImportance
-                > skipResult.totalImportance) {
+        } else if (serveResult.totalImportance > skipResult.totalImportance) {
 
             bestResult = serveResult;
 
@@ -163,7 +156,8 @@ public class DynamicProgrammingResources {
         return bestResult;
     }
 }
- class Result {
+
+class Result {
 
     int totalBeneficiaries;
     int totalImportance;

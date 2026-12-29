@@ -1,7 +1,7 @@
 
 import java.util.ArrayList;
 
- class Main {
+class Main {
 
     public static void main(String[] args) {
 
@@ -34,7 +34,6 @@ import java.util.ArrayList;
 
         System.out.println("Total Distance: " + bf.bestTotal);
 
-
         // 3. اختبار Decrease and Conquer
         System.out.println("\n===== DECREASE AND CONQUER =====");
 
@@ -42,8 +41,7 @@ import java.util.ArrayList;
         boolean[] used = new boolean[cities.size()];
 
         DecreaseAndConquer.choseCenter(
-                cities, k, chosen, 0, used
-        );
+                cities, k, chosen, 0, used);
 
         System.out.println("Selected Centers:");
 
@@ -52,15 +50,12 @@ import java.util.ArrayList;
             System.out.println(center.name);
         }
 
-        double realDistance =
-                DecreaseAndConquer.getRealTotalDistance(cities, chosen);
+        double realDistance = DecreaseAndConquer.getRealTotalDistance(cities, chosen);
 
         System.out.println("Total Distance: " + realDistance);
 
-
         // 4. إنشاء كائن Dynamic Programming
         DynamicProgrammingTsp dp = new DynamicProgrammingTsp();
-
 
         // 5. اختبار أربع مدن متضررة
         System.out.println("\n===== DYNAMIC PROGRAMMING - 4 DAMAGED CITIES =====");
@@ -73,7 +68,6 @@ import java.util.ArrayList;
         damagedCities1.add(cities.get(6)); // G
 
         dp.findRoutes(damagedCities1, bf);
-
 
         // 6. اختبار خمس مدن متضررة
         System.out.println("\n===== DYNAMIC PROGRAMMING - 5 DAMAGED CITIES =====");

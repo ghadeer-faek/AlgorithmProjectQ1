@@ -50,8 +50,7 @@ public class Main1 {
         boolean[] used = new boolean[cities.size()];
 
         DecreaseAndConquer.choseCenter(
-                cities, k, chosen, 0, used
-        );
+                cities, k, chosen, 0, used);
 
         System.out.println("Selected Centers:");
 
@@ -60,8 +59,7 @@ public class Main1 {
             System.out.println(center.name);
         }
 
-        double realDistance =
-                DecreaseAndConquer.getRealTotalDistance(cities, chosen);
+        double realDistance = DecreaseAndConquer.getRealTotalDistance(cities, chosen);
 
         System.out.println("Total Distance: " + realDistance);
 
@@ -87,8 +85,7 @@ public class Main1 {
 
             resourcesMap.put(
                     center,
-                    new CenterResources(ambulance, fuel, medicine, food)
-            );
+                    new CenterResources(ambulance, fuel, medicine, food));
         }
 
         ArrayList<City> damagedCities = new ArrayList<>();
@@ -144,27 +141,23 @@ public class Main1 {
 
             requirements.add(new CityRequirement(
                     city, ambulance, fuel, medicine,
-                    food, beneficiaries, importance
-            ));
+                    food, beneficiaries, importance));
         }
 
         System.out.println("\n===== DYNAMIC PROGRAMMING =====");
 
         DynamicProgrammingTsp dp = new DynamicProgrammingTsp();
 
-        Map<City, ArrayList<City>> centerMap =
-                dp.findRoutes(damagedCities, bf);
+        Map<City, ArrayList<City>> centerMap = dp.findRoutes(damagedCities, bf);
 
         System.out.println("\n===== BRUTE FORCE RESOURCES =====");
 
-        BruteForceResources bruteForceResources =
-                new BruteForceResources();
+        BruteForceResources bruteForceResources = new BruteForceResources();
 
         bruteForceResources.generateForAllCenters(
                 centerMap,
                 resourcesMap,
-                requirements
-        );
+                requirements);
 
         System.out.println("\n===== GREEDY RESOURCES =====");
 
@@ -172,8 +165,7 @@ public class Main1 {
 
         greedyAllocator.allocateFromMap(
                 centerMap,
-                resourcesMap
-        );
+                resourcesMap);
 
         input.close();
     }
