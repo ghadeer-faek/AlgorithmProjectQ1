@@ -14,7 +14,6 @@ public class BruteForceCenter {
     ArrayList<City> bestCenter = new ArrayList<>();
     ArrayList<City> bestAssignment = new ArrayList<>();
 
-    // al dala ele r7 nstad3eha
     public void findBestCenters(int k) {
         this.k = k;
         if (k <= 0 || k > cities.size()) {
@@ -29,16 +28,14 @@ public class BruteForceCenter {
         return k;
     }
 
-    // dalt toled al majmo3at
     public void generateCombination(ArrayList<City> cities, int k, int startIndex, ArrayList<City> currentCenter) {
-        // shart al taoa8of
         if (currentCenter.size() == k) {
             evaluateCenters(currentCenter);
             return;
         }
-        // 7ala8t ala5tear
+        
         for (int i = startIndex; i <= cities.size() - (k - currentCenter.size()); i++) {
-            // ka2en al madina ele r7 njarb ndefh llmrakz
+            
             City city = cities.get(i);
             currentCenter.add(city);
             generateCombination(cities, k, i + 1, currentCenter);
@@ -48,7 +45,7 @@ public class BruteForceCenter {
 
     }
 
-    // dalt al ta8eem
+    
     public void evaluateCenters(ArrayList<City> centers) {
         double currentTotal = 0;
         ArrayList<City> currentAssignment = new ArrayList<>();
@@ -87,7 +84,7 @@ public class BruteForceCenter {
     public Map<City, ArrayList<City>> groupCitiesByBestCenter() {
         Map<City, ArrayList<City>> map = new HashMap<>();
 
-        // تهيئة مفاتيح المراكز المختارة
+        
         for (City center : bestCenter) {
             map.putIfAbsent(center, new ArrayList<>());
         }

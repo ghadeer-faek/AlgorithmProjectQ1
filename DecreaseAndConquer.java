@@ -22,7 +22,7 @@ public class DecreaseAndConquer {
 
             double sum = 0;
             for (int j = 0; j < n; j++) {
-                double minDist = distanceSq(cities.get(j), cities.get(i));// sq t3ne square y3ne tarbe3
+                double minDist = distanceSq(cities.get(j), cities.get(i));
 
                 for (int m = 0; m < count; m++) {
                     City existing = cities.get(chosen[m]);
@@ -70,7 +70,7 @@ public class DecreaseAndConquer {
         choseCenter(cities, k - 1, chosen, count + 1, used);
     }
 
-    // hae l7sab almasafa
+    
     static double getRealTotalDistance(ArrayList<City> cities, int[] chosen) {
         double totalDistance = 0;
         for (City city : cities) {
